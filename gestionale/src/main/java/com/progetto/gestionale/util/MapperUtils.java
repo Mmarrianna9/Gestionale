@@ -143,4 +143,27 @@ public class MapperUtils {
 
         return progetto;
     }
+    public static com.progetto.gestionale.dto.ProdottoDTO toProdottoDTO(com.progetto.gestionale.entity.Prodotto prodotto) {
+        if (prodotto == null) return null;
+        
+        com.progetto.gestionale.dto.ProdottoDTO dto = new com.progetto.gestionale.dto.ProdottoDTO();
+        dto.setId(prodotto.getId());
+        dto.setTitolo(prodotto.getTitolo());
+        dto.setDescrizione(prodotto.getDescrizione());
+        dto.setPrezzo(prodotto.getPrezzo());
+        dto.setQuantita(prodotto.getQuantita());
+        return dto;
+    }
+
+    public static com.progetto.gestionale.entity.Prodotto toProdottoEntity(com.progetto.gestionale.dto.ProdottoDTO dto) {
+        if (dto == null) return null;
+        
+        com.progetto.gestionale.entity.Prodotto prodotto = new com.progetto.gestionale.entity.Prodotto();
+        // L'ID solitamente non si setta qui se è una creazione (null)
+        prodotto.setTitolo(dto.getTitolo());
+        prodotto.setDescrizione(dto.getDescrizione());
+        prodotto.setPrezzo(dto.getPrezzo());
+        prodotto.setQuantita(dto.getQuantita());
+        return prodotto;
+    }
 }
